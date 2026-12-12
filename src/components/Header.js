@@ -32,7 +32,11 @@ export default function Header() {
   const [providersOpen, setProvidersOpen] = useState(false);
   const headerDisclaimer = headerDisclaimerForPath(pathname);
 
-  if (pathname === '/compare-internet-options' || pathname === '/contact-us-to-compare') {
+  if (
+    pathname === '/compare-internet-options' ||
+    pathname === '/compare-provider-options' ||
+    pathname === '/contact-us-to-compare'
+  ) {
     return null;
   }
 

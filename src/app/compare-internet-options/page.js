@@ -7,5 +7,11 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <LiveAgentConnect disclosure={SITE.comparePageDisclosure} showAddress />;
+  return (
+    <LiveAgentConnect
+      disclosure={SITE.comparePageDisclosure}
+      showAddress
+      headerLabel="Call For Xfinity Deals"
+    />
+  );
 }
