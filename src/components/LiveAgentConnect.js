@@ -26,7 +26,7 @@ const desktopCardBase =
 const desktopCardHeading =
   'mt-4 max-w-[70%] text-center font-poppins text-[32px] font-bold capitalize leading-[38px]';
 
-export default function LiveAgentConnect({ disclosure, showAddress = false }) {
+export default function LiveAgentConnect({ disclosure, showAddress = false, headerLabel }) {
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#111111] pb-[96px] md:pb-0">
       <HideLiveChat />
@@ -38,16 +38,20 @@ export default function LiveAgentConnect({ disclosure, showAddress = false }) {
 
       {/* Header */}
       <header className="flex items-center justify-between border-b border-[#e6e6e6] bg-white px-4 py-3.5 md:px-8">
-        <Link href="/" className="inline-flex items-center shrink-0">
-          <Image
-            src="/images/logo.png"
-            alt={`${SITE.brandFull} logo`}
-            width={160}
-            height={84}
-            className="h-9 w-auto brightness-0 md:h-11"
-            priority
-          />
-        </Link>
+        {headerLabel ? (
+          <span className="text-[15px] font-bold text-[#111111] md:text-[18px]">{headerLabel}</span>
+        ) : (
+          <Link href="/" className="inline-flex items-center shrink-0">
+            <Image
+              src="/images/logo.png"
+              alt={`${SITE.brandFull} logo`}
+              width={160}
+              height={84}
+              className="h-9 w-auto brightness-0 md:h-11"
+              priority
+            />
+          </Link>
+        )}
         <a
           href={`tel:${SITE.phoneTel}`}
           className="whitespace-nowrap rounded-[6px] bg-[#141414] px-3.5 py-2.5 text-[14px] font-bold text-white transition hover:bg-black md:px-5 md:text-[15px]"
@@ -83,6 +87,20 @@ export default function LiveAgentConnect({ disclosure, showAddress = false }) {
             Contact Form
           </Link>
         </section>
+
+        {headerLabel && (
+          <div className="mt-6 flex w-full justify-center">
+            <Link href="/" className="inline-flex justify-center">
+              <Image
+                src="/images/logo.png"
+                alt={`${SITE.brandFull} logo`}
+                width={320}
+                height={169}
+                className="h-auto w-[150px] brightness-0"
+              />
+            </Link>
+          </div>
+        )}
 
         <div className="mt-6 w-full">
           <p className="text-center text-[11px] leading-relaxed text-[#525252]">{disclosure}</p>
@@ -135,7 +153,21 @@ export default function LiveAgentConnect({ disclosure, showAddress = false }) {
           </div>
         </div>
 
-        <div className="mt-auto w-full pt-10">
+        {headerLabel && (
+          <div className="mt-8 flex w-full justify-center">
+            <Link href="/" className="inline-flex justify-center">
+              <Image
+                src="/images/logo.png"
+                alt={`${SITE.brandFull} logo`}
+                width={320}
+                height={169}
+                className="h-auto w-[190px] brightness-0"
+              />
+            </Link>
+          </div>
+        )}
+
+        <div className="mt-auto w-full pt-8">
           <p className="mx-auto max-w-3xl text-center text-[12px] leading-relaxed text-[#525252]">
             {disclosure}
           </p>

@@ -8,7 +8,11 @@ import { PROVIDERS, SITE } from '@/lib/site';
 export default function Footer() {
   const pathname = usePathname();
 
-  if (pathname === '/compare-internet-options' || pathname === '/contact-us-to-compare') {
+  if (
+    pathname === '/compare-internet-options' ||
+    pathname === '/compare-provider-options' ||
+    pathname === '/contact-us-to-compare'
+  ) {
     return null;
   }
 
