@@ -21,91 +21,122 @@ function EnvelopeIcon({ className }) {
   );
 }
 
-const cardBase =
-  'flex min-h-[46vh] w-full flex-col items-center justify-center rounded-[14px] px-4 py-6 md:min-h-[60vh] md:w-[40%]';
-const cardHeading =
-  'mt-3 max-w-[70%] text-center font-poppins text-[24px] font-bold capitalize leading-[30px] md:max-w-[61%] md:text-[34px] md:leading-[40px]';
-const divider = 'mt-3 block h-[2.5px] w-[15%] bg-[#8C52F6] md:w-[14%]';
-const cardAction =
-  'mt-5 inline-flex w-[70%] items-center justify-center gap-[7px] rounded-[6px] border-2 border-[#5A23B9] bg-white px-2 py-2.5 md:w-[62%] md:gap-[14px]';
-const cardActionText = 'font-montserrat text-[15px] font-semibold text-[#5A23B9] md:text-[22px]';
+const desktopCardBase =
+  'flex min-h-[56vh] w-[42%] flex-col items-center justify-center rounded-[18px] px-6 py-8';
+const desktopCardHeading =
+  'mt-4 max-w-[70%] text-center font-poppins text-[32px] font-bold capitalize leading-[38px]';
 
 export default function LiveAgentConnect({ disclosure, showAddress = false }) {
   return (
-    <div
-      className="flex min-h-screen flex-col bg-[#efe8fb] bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: "url('/images/support/bg-box.jpg')" }}
-    >
+    <div className="flex min-h-screen flex-col bg-white text-[#111111] pb-[96px] md:pb-0">
       <HideLiveChat />
 
-      <div className="mx-auto flex w-full max-w-[1340px] flex-1 flex-col px-2.5 pb-[18px] pt-2 md:py-[30px]">
-        <div className="flex w-full flex-col items-center pt-4 md:pt-0">
-          <h1 className="max-w-[97%] text-center font-poppins text-[24px] font-bold capitalize leading-[29px] text-black md:max-w-[67%] md:text-[45px] md:leading-[54px]">
-            How would you prefer to connect with us for{' '}
-            <span className="text-[#5A23B9]">Cable, Internet Services, and Assistance?</span>
-          </h1>
+      {/* Top notice bar */}
+      <div className="bg-[#141414] px-3.5 py-2.5 text-center text-[12px] leading-[1.4] text-[#f3f3f3]">
+        {SITE.referralDisclosure}
+      </div>
+
+      {/* Header */}
+      <header className="flex items-center justify-between border-b border-[#e6e6e6] bg-white px-4 py-3.5 md:px-8">
+        <Link href="/" className="inline-flex items-center shrink-0">
           <Image
-            src="/images/support/underline.png"
-            alt=""
-            width={113}
-            height={9}
-            className="mt-3 hidden h-auto w-[94px] md:block"
+            src="/images/logo.png"
+            alt={`${SITE.brandFull} logo`}
+            width={160}
+            height={84}
+            className="h-9 w-auto brightness-0 md:h-11"
+            priority
           />
+        </Link>
+        <a
+          href={`tel:${SITE.phoneTel}`}
+          className="whitespace-nowrap rounded-[6px] bg-[#141414] px-3.5 py-2.5 text-[14px] font-bold text-white transition hover:bg-black md:px-5 md:text-[15px]"
+        >
+          {SITE.phoneDisplay}
+        </a>
+      </header>
+
+      {/* Mobile View */}
+      <div className="mx-auto w-full max-w-[480px] flex-1 px-4 py-[18px] md:hidden">
+        <section className="rounded-[18px] bg-[#121212] px-[22px] py-[28px] text-white">
+          <h1 className="mb-6 font-poppins text-[26px] font-bold leading-[1.22] text-white">
+            How Would You Prefer To Connect With Us For Cable, Internet Services, And Assistance?
+          </h1>
+
+          <p className="mb-4 text-[19px] font-semibold text-[#f5f5f5]">
+            Speak With A Human Agent
+          </p>
+
+          <a
+            href={`tel:${SITE.phoneTel}`}
+            className="mb-7 flex w-full items-center justify-center gap-2 rounded-[8px] bg-white px-[18px] py-3.5 text-[19px] font-extrabold text-[#111111] transition hover:bg-[#f2f2f2]"
+          >
+            <PhoneIcon className="h-[18px] w-[18px] shrink-0 text-[#111111]" />
+            <span>{SITE.phoneDisplay}</span>
+          </a>
+
+          <h2 className="mb-1.5 text-[22px] font-bold text-white">Send A Message</h2>
+          <Link
+            href="/contact"
+            className="inline-block text-[16px] text-[#d4d4d4] underline-offset-4 hover:text-white hover:underline"
+          >
+            Contact Form
+          </Link>
+        </section>
+
+        <div className="mt-6 w-full">
+          <p className="text-center text-[11px] leading-relaxed text-[#525252]">{disclosure}</p>
+          {showAddress && (
+            <p className="mt-2.5 text-center text-[11px] text-[#525252]">
+              {SITE.addressLine1}, {SITE.addressLine2}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Desktop View */}
+      <div className="mx-auto hidden w-full max-w-[1340px] flex-1 flex-col px-6 py-[36px] md:flex">
+        <div className="flex w-full flex-col items-center">
+          <h1 className="max-w-[68%] text-center font-poppins text-[42px] font-bold capitalize leading-[52px] text-[#111111]">
+            How would you prefer to connect with us for Cable, Internet Services, and Assistance?
+          </h1>
+          <span className="mt-4 block h-[3px] w-[88px] rounded-full bg-[#141414]" />
         </div>
 
-        <div className="mt-6 flex w-full flex-wrap justify-center gap-x-[22px] gap-y-4 md:mt-8">
-          <div
-            className={`${cardBase} bg-cover bg-center shadow-[0_0_10px_0_rgba(0,0,0,0.28)]`}
-            style={{ backgroundImage: "url('/images/support/card-box.png')" }}
-          >
-            <Image
-              src="/images/support/human-agent-icon.png"
-              alt=""
-              width={218}
-              height={216}
-              className="h-auto w-[72px] md:w-[88px]"
-              priority
-            />
-            <h2 className={`${cardHeading} text-white`}>Speak With A Human Agent</h2>
-            <span className={divider} />
-            <a href={`tel:${SITE.phoneTel}`} className={cardAction}>
-              <PhoneIcon className="h-[18px] w-[18px] shrink-0 text-[#6713DB] md:h-6 md:w-6" />
-              <span className={cardActionText}>{SITE.phoneDisplay}</span>
+        <div className="mt-10 flex w-full flex-wrap justify-center gap-x-[24px] gap-y-6">
+          <div className={`${desktopCardBase} bg-[#121212] text-white shadow-[0_8px_24px_rgba(0,0,0,0.16)]`}>
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
+              <PhoneIcon className="h-8 w-8 text-white" />
+            </div>
+            <h2 className={`${desktopCardHeading} text-white`}>Speak With A Human Agent</h2>
+            <span className="mt-3 block h-[2.5px] w-[14%] bg-white/30" />
+            <a
+              href={`tel:${SITE.phoneTel}`}
+              className="mt-6 inline-flex w-[64%] items-center justify-center gap-3 rounded-[8px] bg-white px-4 py-3 font-montserrat text-[20px] font-semibold text-[#111111] transition hover:bg-[#f2f2f2]"
+            >
+              <PhoneIcon className="h-5 w-5 shrink-0 text-[#111111]" />
+              <span>{SITE.phoneDisplay}</span>
             </a>
           </div>
 
-          <div className={`${cardBase} border-2 border-[#5C11CF] bg-white`}>
-            <Image
-              src="/images/support/automated-icon.png"
-              alt=""
-              width={119}
-              height={119}
-              className="h-auto w-[72px] md:w-[88px]"
-            />
-            <h2 className={`${cardHeading} text-black`}>Send a message</h2>
-            <span className={divider} />
-            <Link href="/contact" className={cardAction}>
-              <EnvelopeIcon className="h-[18px] w-[18px] shrink-0 text-[#6713DB] md:h-6 md:w-6" />
-              <span className={cardActionText}>Contact Form</span>
+          <div className={`${desktopCardBase} border-2 border-[#141414] bg-white text-[#111111]`}>
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#141414]/10">
+              <EnvelopeIcon className="h-8 w-8 text-[#111111]" />
+            </div>
+            <h2 className={`${desktopCardHeading} text-[#111111]`}>Send a message</h2>
+            <span className="mt-3 block h-[2.5px] w-[14%] bg-[#141414]/25" />
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex w-[64%] items-center justify-center gap-3 rounded-[8px] border-2 border-[#141414] bg-[#141414] px-4 py-3 font-montserrat text-[20px] font-semibold text-white transition hover:bg-black"
+            >
+              <EnvelopeIcon className="h-5 w-5 shrink-0 text-white" />
+              <span>Contact Form</span>
             </Link>
           </div>
         </div>
 
-        <div className="mt-6 flex w-full justify-center md:mt-4">
-          <Link href="/" className="inline-flex justify-center">
-            {/* Logo artwork is white, so it is forced to solid dark on this light background. */}
-            <Image
-              src="/images/logo.png"
-              alt={`${SITE.brandFull} logo`}
-              width={320}
-              height={169}
-              className="h-auto w-[150px] brightness-0 md:w-[190px]"
-            />
-          </Link>
-        </div>
-
-        <div className="mt-auto w-full pt-8">
-          <p className="mx-auto max-w-3xl text-center text-[11px] leading-relaxed text-[#4b3f66] md:text-[12px]">
+        <div className="mt-auto w-full pt-10">
+          <p className="mx-auto max-w-3xl text-center text-[12px] leading-relaxed text-[#525252]">
             {disclosure}
           </p>
 
@@ -124,12 +155,29 @@ export default function LiveAgentConnect({ disclosure, showAddress = false }) {
                   ))}
                 </ul>
               </nav>
-              <p className="mt-3 text-center text-[11px] text-[#4b3f66] md:text-[12px]">
+              <p className="mt-3 text-center text-[12px] text-[#525252]">
                 {SITE.addressLine1}, {SITE.addressLine2}
               </p>
             </>
           )}
         </div>
+      </div>
+
+      {/* Mobile Sticky Bottom CTA */}
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e5e5e5] bg-white/95 px-3.5 py-2.5 backdrop-blur md:hidden">
+        <a
+          href={`tel:${SITE.phoneTel}`}
+          className="mx-auto block max-w-[480px] rounded-[12px] bg-[#141414] px-4 py-3 text-center text-white"
+        >
+          <div className="flex items-center justify-center gap-2 text-[19px] font-extrabold leading-[1.25]">
+            <PhoneIcon className="h-[17px] w-[17px] shrink-0 text-white" />
+            <span>Talk to a Live Agent Today</span>
+          </div>
+          <div className="mt-1 text-[13px] text-[#e5e5e5]">
+            <span className="mr-1 text-[#22c55e]">&bull;</span>
+            Avg. wait time Under 20 seconds &middot; {SITE.phoneDisplay}
+          </div>
+        </a>
       </div>
     </div>
   );
